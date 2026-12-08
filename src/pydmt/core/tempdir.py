@@ -29,5 +29,6 @@ def tempdir():
 
     def cleanup() -> None:
         shutil.rmtree(dir_path)
+
     with cd(dir_path, cleanup):
         yield dir_path

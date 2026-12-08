@@ -36,7 +36,7 @@ def hlp_source_under(folder: str) -> str:
 
 def hlp_files_under(destination_folder: str, pat: str) -> str:
     file_list = [x for x in glob.glob(pat) if os.path.isfile(x)]
-    return f"(\'{destination_folder}\', {file_list})"
+    return f"('{destination_folder}', {file_list})"
 
 
 def make_hlp_project_keywords(d: Any) -> Callable[[], str]:

@@ -2,7 +2,6 @@
 This module builds python virtual envrionments
 """
 
-
 import os
 import shutil
 
@@ -27,6 +26,7 @@ class BuilderVenv(OneSourceOneTarget):
     # install package
     pip install -r requirements.txt
     """
+
     def build(self) -> None:
         if ConfigVenv.incremental and os.path.isdir(TARGET_FOLDER):
             if os.path.isfile(REQUIREMENTS):

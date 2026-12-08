@@ -20,7 +20,9 @@ class FeatureVenv(Feature):
             return
         if not os.path.isfile(".pydmt.venv"):
             return
-        pydmt.add_builder(BuilderVenv(
-            source="config/python.py",
-            target="out/venv.stamp",
-        ))
+        pydmt.add_builder(
+            BuilderVenv(
+                source="config/python.py",
+                target="out/venv.stamp",
+            )
+        )

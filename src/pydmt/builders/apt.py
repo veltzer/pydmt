@@ -2,7 +2,6 @@
 This is a module that will install OS packages for you.
 """
 
-
 import os
 
 from pydmt.api.one_source_one_target import OneSourceOneTarget
@@ -27,41 +26,53 @@ class BuilderApt(OneSourceOneTarget):
             args = []
             if ConfigSudo.sudo:
                 args.append("sudo")
-            args.extend([
-                "apt-get",
-            ])
+            args.extend(
+                [
+                    "apt-get",
+                ]
+            )
             if ConfigApt.apt_quiet:
                 args.append("-q=2")
-            args.extend([
-                "remove",
-            ])
+            args.extend(
+                [
+                    "remove",
+                ]
+            )
             args.extend(self.packages_remove)
             check_call(args)
         args = []
         if ConfigSudo.sudo:
             args.append("sudo")
-        args.extend([
-            "apt-get",
-        ])
+        args.extend(
+            [
+                "apt-get",
+            ]
+        )
         if ConfigApt.apt_quiet:
             args.append("-q=2")
-        args.extend([
-            "--yes",
-            "update",
-        ])
+        args.extend(
+            [
+                "--yes",
+                "update",
+            ]
+        )
         check_call(args)
         args = []
         if ConfigSudo.sudo:
             args.append("sudo")
-        args.extend([
-            "apt-get",
-        ])
+        args.extend(
+            [
+                "apt-get",
+            ]
+        )
         if ConfigApt.apt_quiet:
             args.append("-q=2")
-        args.extend([
-            "--yes",
-            "install",
-        ])
+        args.extend(
+            [
+                "--yes",
+                "install",
+            ]
+        )
         args.extend(self.packages)
         check_call(args)
         mkdir_touch(self.target)

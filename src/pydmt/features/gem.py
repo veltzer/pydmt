@@ -16,7 +16,9 @@ class FeatureGem(Feature):
     def setup(self, pydmt: PyDMT) -> None:
         if not os.path.isfile("Gemfile"):
             return
-        pydmt.add_builder(Installer(
-            source="Gemfile",
-            target="out/gem.stamp",
-        ))
+        pydmt.add_builder(
+            Installer(
+                source="Gemfile",
+                target="out/gem.stamp",
+            )
+        )

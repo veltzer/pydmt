@@ -2,7 +2,6 @@
 This module runs make
 """
 
-
 import os
 
 from pydmt.api.one_source_one_target import OneSourceOneTarget

@@ -23,4 +23,4 @@ class Feature(abc.ABC):
 
     @abc.abstractmethod
     def setup(self, pydmt: PyDMT) -> None:
-        """ build your feature here """
+        """build your feature here"""

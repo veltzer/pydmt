@@ -2,7 +2,6 @@
 one_source_one_target.py
 """
 
-
 from typing import TYPE_CHECKING
 
 from pydmt.api.builder import Builder, Node, SourceFile, TargetFile

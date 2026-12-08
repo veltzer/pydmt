@@ -6,7 +6,7 @@ from pydmt.utils.lua import config_exists, load_config
 
 
 def _get(config_name: str, attr: str):
-    """ return an attribute of a config file, or None if either is missing """
+    """return an attribute of a config file, or None if either is missing"""
     if not config_exists(config_name):
         return None
     mod = load_config(config_name)

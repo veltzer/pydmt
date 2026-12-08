@@ -7,7 +7,6 @@ maybe call sphinx programatically and this way we would not have
 to set the PYTHONPATH and get better integration with sphinx?
 """
 
-
 import os
 import shutil
 from typing import TYPE_CHECKING
@@ -29,6 +28,7 @@ class BuilderSphinx(Builder):
     - after this you run "sphinx-build"
     - "sphinx-quickstart" is not needed unless you are starting a new project.
     """
+
     def get_sources(self) -> list[Node]:
         file_list: list[Node] = [
             SourceFile(os.path.join(self.source_folder, "index.rst")),
@@ -39,9 +39,7 @@ class BuilderSphinx(Builder):
         if os.path.isdir("src"):
             # we add only py files because python source folder may have .pyc
             # and other junk floating around...
-            file_list.extend(
-                SourceFile(fname) for fname in files_under_folder(self.package_name, suffix=".py")
-            )
+            file_list.extend(SourceFile(fname) for fname in files_under_folder(self.package_name, suffix=".py"))
         if os.path.isdir("config"):
             file_list.append(SourceFolder("config"))
         return file_list
@@ -49,9 +47,7 @@ class BuilderSphinx(Builder):
     def get_targets(self) -> list[Node]:
         return [TargetFolder(self.target_folder)]
 
-    def __init__(self,
-                 source_folder: str = "sphinx",
-                 target_folder: str = "docs") -> None:
+    def __init__(self, source_folder: str = "sphinx", target_folder: str = "docs") -> None:
         self.package_name = os.path.basename(os.getcwd())
         self.source_folder = source_folder
         self.target_folder = target_folder
@@ -80,19 +76,21 @@ class BuilderSphinx(Builder):
         else:
             args.append(self.package_name)
         check_call(args)
-        check_call([
-            "sphinx-build",
-            # dont use a saved environment, always read all files
-            "-E",
-            # Do not emit colored output(default: auto - detect)
-            "--no-color",
-            # turn warnings into errors
-            "-W",
-            # no output on stdout, just warnings on stderr
-            "-q",
-            self.source_folder,
-            self.target_folder,
-        ])
+        check_call(
+            [
+                "sphinx-build",
+                # dont use a saved environment, always read all files
+                "-E",
+                # Do not emit colored output(default: auto - detect)
+                "--no-color",
+                # turn warnings into errors
+                "-W",
+                # no output on stdout, just warnings on stderr
+                "-q",
+                self.source_folder,
+                self.target_folder,
+            ]
+        )
         for filename in files_under_folder(os.path.join(self.source_folder, "copy")):
             basename = os.path.basename(filename)
             copy_mkdir(filename, os.path.join(self.target_folder, basename))

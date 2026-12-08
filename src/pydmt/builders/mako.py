@@ -24,13 +24,14 @@ FOLDER_SNIPPETS = "snippets"
 
 
 class BuilderMako(Builder):
-    def __init__(self,
-                 source: str,
-                 target: str,
-                 data: dict[str, object] | None,
-                 config_files: list[str],
-                 snippet_files: list[str],
-                 ) -> None:
+    def __init__(
+        self,
+        source: str,
+        target: str,
+        data: dict[str, object] | None,
+        config_files: list[str],
+        snippet_files: list[str],
+    ) -> None:
         self.source = source
         self.target = target
         self.data = data
@@ -69,7 +70,7 @@ class BuilderMako(Builder):
 def print_full_exception() -> None:
     print("printing full exception")
     traceback = mako.exceptions.RichTraceback()
-    for (filename, line_number, function_name, line) in traceback.traceback:
+    for filename, line_number, function_name, line in traceback.traceback:
         print(f"File {filename}, line {line_number}, in {function_name}")
         print(line)
     print(f"{traceback.error.__class__.__name__}: {traceback.error}")
@@ -78,13 +79,13 @@ def print_full_exception() -> None:
 def print_exception(e: BaseException, input_file: str) -> None:
     found = False
     traceback = mako.exceptions.RichTraceback()
-    for (filename, line_number, function_name, line) in traceback.traceback:
+    for filename, line_number, function_name, line in traceback.traceback:
         if filename == input_file:
             print(f"{sys.argv[0]}: error {e} in {filename}, line {line_number} function {function_name}")
             print(f"{line}")
             found = True
     if not found:
-        for (filename, line_number, function_name, line) in traceback.traceback:
+        for filename, line_number, function_name, line in traceback.traceback:
             print(f"File {filename}, line {line_number}, in {function_name}")
             print(line)
         print(f"{traceback.error.__class__.__name__}: {traceback.error}")

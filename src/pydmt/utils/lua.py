@@ -41,7 +41,8 @@ def lua_to_python(value: Any) -> Any:
 
 
 class LuaConfig:
-    """ A loaded lua config file, accessed like a module """
+    """A loaded lua config file, accessed like a module"""
+
     def __init__(self, values: dict[str, Any]) -> None:
         # keyed by lower case name so that "name" finds the lua global "NAME"
         self._values = {k.lower(): v for k, v in values.items()}
@@ -54,12 +55,12 @@ class LuaConfig:
 
 
 def config_path(name: str) -> str:
-    """ return the path of a config file by its short name ("project") """
+    """return the path of a config file by its short name ("project")"""
     return os.path.join(CONFIG_FOLDER, f"{name}.lua")
 
 
 def config_exists(name: str) -> bool:
-    """ return whether a config file exists """
+    """return whether a config file exists"""
     return os.path.isfile(config_path(name))
 
 
@@ -86,10 +87,42 @@ def load_config(name: str) -> LuaConfig:
     return LuaConfig(values)
 
 
-_LUA_BUILTINS = frozenset({
-    "_G", "_VERSION", "assert", "collectgarbage", "coroutine", "debug", "dofile",
-    "error", "getmetatable", "io", "ipairs", "load", "loadfile", "math", "next",
-    "os", "package", "pairs", "pcall", "print", "python", "rawequal", "rawget",
-    "rawlen", "rawset", "require", "select", "setmetatable", "string", "table",
-    "tonumber", "tostring", "type", "utf8", "xpcall",
-})
+_LUA_BUILTINS = frozenset(
+    {
+        "_G",
+        "_VERSION",
+        "assert",
+        "collectgarbage",
+        "coroutine",
+        "debug",
+        "dofile",
+        "error",
+        "getmetatable",
+        "io",
+        "ipairs",
+        "load",
+        "loadfile",
+        "math",
+        "next",
+        "os",
+        "package",
+        "pairs",
+        "pcall",
+        "print",
+        "python",
+        "rawequal",
+        "rawget",
+        "rawlen",
+        "rawset",
+        "require",
+        "select",
+        "setmetatable",
+        "string",
+        "table",
+        "tonumber",
+        "tostring",
+        "type",
+        "utf8",
+        "xpcall",
+    }
+)

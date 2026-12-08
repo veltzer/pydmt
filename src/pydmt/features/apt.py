@@ -25,9 +25,11 @@ class FeatureApt(Feature):
             return
         if not os.path.isfile("config/deps.py"):
             return
-        pydmt.add_builder(BuilderApt(
-            source="config/deps.py",
-            target="out/deps.stamp",
-            packages=self.packages,
-            packages_remove=self.packages_remove,
-        ))
+        pydmt.add_builder(
+            BuilderApt(
+                source="config/deps.py",
+                target="out/deps.stamp",
+                packages=self.packages,
+                packages_remove=self.packages_remove,
+            )
+        )

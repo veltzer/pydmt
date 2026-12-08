@@ -2,7 +2,6 @@
 copy.py
 """
 
-
 from typing import TYPE_CHECKING
 
 from pydmt.api.builder import Builder, Node, SourceFile, TargetFile
@@ -14,10 +13,11 @@ if TYPE_CHECKING:
 
 
 class BuilderCopy(Builder):
-    def __init__(self,
-                 source: str,
-                 target: str,
-                 ) -> None:
+    def __init__(
+        self,
+        source: str,
+        target: str,
+    ) -> None:
         self.source = source
         self.sources: list[Node] = [SourceFile(self.source)]
         self.target = target

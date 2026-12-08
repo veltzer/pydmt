@@ -14,7 +14,6 @@ from pydmt.core.tempdir import tempdir
 
 
 class TestAll(unittest.TestCase):
-
     @classmethod
     @override
     def setUpClass(cls) -> None:

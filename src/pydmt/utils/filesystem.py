@@ -30,9 +30,7 @@ def files_under_folder(folder: str, suffix: str | None = None) -> list[str]:
     file_list = []
     for dir_path, _, filenames in os.walk(folder):
         file_list.extend(
-            os.path.join(dir_path, filename)
-            for filename in filenames
-            if suffix is None or filename.endswith(suffix)
+            os.path.join(dir_path, filename) for filename in filenames if suffix is None or filename.endswith(suffix)
         )
     return sorted(file_list)
 
@@ -54,12 +52,8 @@ def mkdir_touch(filename: str) -> None:
     touch(filename)
 
 
-def remove_files_by_suffix(folder:str, suffix:str, exceptions: list[str]) -> None:
+def remove_files_by_suffix(folder: str, suffix: str, exceptions: list[str]) -> None:
     for filename in os.listdir(folder):
-        file= os.path.join(folder, filename)
-        if (
-            os.path.isfile(file)
-            and filename.endswith(suffix)
-            and filename not in exceptions
-        ):
+        file = os.path.join(folder, filename)
+        if os.path.isfile(file) and filename.endswith(suffix) and filename not in exceptions:
             os.remove(file)

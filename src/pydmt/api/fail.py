@@ -12,5 +12,6 @@ class Fail(OneSourceOneTarget):
     Why does it need a source and target?
     Because otherwise it would not get triggered
     """
+
     def build(self):
         raise ValueError("fail")

@@ -18,6 +18,7 @@ class Node(abc.ABC):
     This is a source object which knows how to add his checksum to a checksum
     calculation
     """
+
     @abc.abstractmethod
     def add_to_digester(self, d: Digester) -> None:
         pass
@@ -48,7 +49,7 @@ class Builder(abc.ABC):
 
     @abc.abstractmethod
     def __init__(self) -> None:
-        """ initialize your builder here """
+        """initialize your builder here"""
 
     @abc.abstractmethod
     def build(self) -> None:
@@ -74,6 +75,7 @@ class Builder(abc.ABC):
         The @get_signature method is use for that.
         In the future the get_signature method will go away.
         """
+
     @abc.abstractmethod
     def get_targets(self) -> Sequence[Node]:
         """
@@ -106,6 +108,7 @@ class File(Node):
     """
     This is a node which is a file
     """
+
     def __init__(self, filename: str) -> None:
         self.filename = filename
 
@@ -131,6 +134,7 @@ class SourceFiles(Node):
     """
     This is a source of many files
     """
+
     def __init__(self, filenames: list[str], name: str) -> None:
         self.filenames = filenames
         self.name = name
@@ -150,6 +154,7 @@ class Folder(Node):
     """
     This is a node representing a single Folder
     """
+
     def __init__(self, folder: str) -> None:
         self.folder = folder
 

@@ -16,7 +16,9 @@ class FeatureNpm(Feature):
     def setup(self, pydmt: PyDMT) -> None:
         if not os.path.isfile("package.json"):
             return
-        pydmt.add_builder(Installer(
-            source="package.json",
-            target="out/npm.stamp",
-        ))
+        pydmt.add_builder(
+            Installer(
+                source="package.json",
+                target="out/npm.stamp",
+            )
+        )

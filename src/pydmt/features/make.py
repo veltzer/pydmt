@@ -18,7 +18,9 @@ class FeatureMake(Feature):
     def setup(self, pydmt: PyDMT) -> None:
         if not os.path.isfile(SOURCE_FILE):
             return
-        pydmt.add_builder(BuilderMake(
-            source=SOURCE_FILE,
-            target="out/make.stamp",
-        ))
+        pydmt.add_builder(
+            BuilderMake(
+                source=SOURCE_FILE,
+                target="out/make.stamp",
+            )
+        )

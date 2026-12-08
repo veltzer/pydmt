@@ -64,7 +64,7 @@ class PyDMT:
         self.cache = Cache()
 
     def build_by_builder(self, builder: Builder, stats: BuildProcessStats) -> bool:
-        """ run one builder, return statistics about the run """
+        """run one builder, return statistics about the run"""
         logger = logging.getLogger(LOGGER_NAME)
         target_signature = builder.get_signature()
         logger.debug("examining [%s]", builder.get_name())
